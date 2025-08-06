@@ -23,6 +23,8 @@ echo a[AxisX] # 1.0
 
 The `Index2`, `Index3` and `Index4` are vectors of type `int`.
 
+See `examples/vectors.nim` for more examples.
+
 ```nim
 let
   a = Index2(x: 1, y: 2)
@@ -58,6 +60,38 @@ echo Mat3.rotateZ(Deg(90))
 #  1.0,                   6.123233995736766e-17, 0.0;
 #  0.0,                   0.0,                   1.0]
 ```
+
+See `examples/matrices.nim` for more examples, including matrix inversion and 3D transformations.
+
+## Transformations
+
+It is possible to combine matrices to perform complex transformations.
+For example, you can combine a rotation and a translation to rotate a point around another point.
+
+```nim
+# 1. Define a 2D point
+let point = Vec2(x: 10, y: 0)
+
+# 2. Create a rotation matrix to rotate by 90 degrees
+let rotation = Mat3.rotateZ(Deg(90))
+
+# 3. Create a translation matrix to move the point by (5, 5)
+var translation = Mat3.identity()
+translation[0, 2] = 5
+translation[1, 2] = 5
+
+# 4. Combine the matrices.
+let transformation = translation * rotation
+
+# 5. Apply the transformation to the point.
+let point3 = Vec3(x: point.x, y: point.y, z: 1.0)
+let transformedPoint3 = transformation * point3
+let transformedPoint = Vec2(x: transformedPoint3.x, y: transformedPoint3.y)
+
+echo transformedPoint # (x: 5.0, y: 15.0)
+```
+
+See `examples/transformations.nim` for the full example.
 
 ## Bounding Boxes
 

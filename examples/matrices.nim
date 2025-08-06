@@ -36,3 +36,11 @@ echo b[0, 1]
 echo c[0..1, 0..1]
 
 echo Mat3.rotateZ(Deg(90))
+
+block:
+  let m = Mat3.rotateZ(Deg(45)) * Mat3.rotateX(Deg(25))
+  echo m.invert()
+
+block:
+  echo Mat4.translate(Vec3(x: 1, y: 2, z: 3))
+  echo Mat4.scale(Vec3(x: 1, y: 2, z: 3))

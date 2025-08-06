@@ -29,6 +29,8 @@ block:
   
   echo 2.0 * a
   echo a + b
+  echo a - b
+  echo a * b
   
   echo dot(a, b)
   echo b.length()
@@ -44,3 +46,13 @@ block:
   echo 2 * a
   echo a + b
   echo a.toVec2()
+
+block:
+  let
+    a = Vec3(x: 1, y: 2, z: 3)
+    b = Vec3(x: 4, y: 5, z: 6)
+  echo cross(a, b)
+
+block:
+  let a = Vec4(x: 1, y: 2, z: 3, w: 4)
+  echo a + a

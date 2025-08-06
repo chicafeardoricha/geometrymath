@@ -71,7 +71,7 @@ template vectorBinop(op) =
     result = Vector3[T](x: op(a.x, b.x), y: op(a.y, b.y), z: op(a.z, b.z))
   
   proc op*[T](a, b: Vector4[T]): Vector4[T] {.inline.} =
-    result = Vector4[T](x: op(a.x, b.x), y: op(a.y, b.y), z: op(a.z, b.z), z: op(a.w, b.w))
+    result = Vector4[T](x: op(a.x, b.x), y: op(a.y, b.y), z: op(a.z, b.z), w: op(a.w, b.w))
 
 vectorBinop(`+`)
 vectorBinop(`-`)
